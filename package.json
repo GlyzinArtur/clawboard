@@ -1,0 +1,36 @@
+{
+  "name": "clawboard",
+  "version": "0.1.0",
+  "description": "Visual monitoring dashboard for OpenClaw AI agent systems",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @clawboard/server\" \"npm run dev -w @clawboard/ui\"",
+    "build": "npm run build -w @clawboard/server && npm run build -w @clawboard/ui",
+    "start": "npm run start -w @clawboard/server",
+    "lint": "eslint packages/*/src/**/*.{ts,tsx}",
+    "typecheck": "tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/ui/tsconfig.json"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GlyzinArtur/clawboard.git"
+  },
+  "author": "Artur Glyzin <glyzinartur@outlook.com>",
+  "license": "MIT",
+  "keywords": [
+    "openclaw",
+    "dashboard",
+    "monitoring",
+    "ai-agents",
+    "visualization"
+  ]
+}
